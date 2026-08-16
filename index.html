@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#061515" />
+  <title>MicroVoyage — Endovascular Response</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <canvas id="game" aria-label="MicroVoyage game canvas"></canvas>
+
+    <div class="hud" aria-hidden="true">
+      <header class="topbar">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" role="img"><path d="M18 2.5a15.5 15.5 0 1 0 0 31 15.5 15.5 0 0 0 0-31Zm0 5.5v20M8 18h20"/><circle cx="18" cy="18" r="4"/></svg>
+          <div><strong>MICROVOYAGE</strong><span>ENDOVASCULAR RESPONSE UNIT</span></div>
+        </div>
+        <div class="mission-tag"><i></i><span>MISSION</span><strong id="missionLabel">CEREBRAL ROUTE 04</strong></div>
+        <button class="icon-button" id="audioButton" type="button" aria-label="Toggle sound">
+          <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5-.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>
+        </button>
+      </header>
+
+      <aside class="panel vital-panel">
+        <div class="panel-title"><span>VESSEL INTEGRITY</span><b id="integrityValue">100%</b></div>
+        <div class="integrity-track"><i id="integrityBar"></i></div>
+        <dl>
+          <div><dt>BIOSCORE</dt><dd id="scoreValue">000000</dd></div>
+          <div><dt>FLOW VELOCITY</dt><dd><span id="speedValue">1.0</span> m/s</dd></div>
+          <div><dt>DEPTH</dt><dd><span id="depthValue">0</span> mm</dd></div>
+        </dl>
+      </aside>
+
+      <aside class="panel objective-panel">
+        <div class="panel-title"><span>PRIMARY OBJECTIVE</span><i class="live-dot"></i></div>
+        <strong id="objectiveText">Reach aneurysm site</strong>
+        <p id="objectiveSub">Navigate without damaging healthy tissue</p>
+        <div class="route-track"><i id="routeBar"></i><b id="routeMarker"></b></div>
+        <div class="route-meta"><span>CAROTID</span><span id="distanceValue">1,480 MM</span><span>TARGET</span></div>
+      </aside>
+
+      <aside class="panel target-panel" id="targetPanel">
+        <div class="panel-title"><span>TACTICAL SCAN</span><b id="targetRange">—</b></div>
+        <div class="scan-target"><i></i><div><strong id="targetName">NO TARGET</strong><span id="targetHint">PATH CLEAR</span></div></div>
+      </aside>
+
+      <div class="reticle" id="reticle"><i></i><i></i><i></i><i></i><b></b></div>
+      <div class="damage-vignette" id="damageVignette"></div>
+      <div class="toast" id="toast"><strong></strong><span></span></div>
+
+      <footer class="controls-bar">
+        <div><kbd>WASD</kbd><span>STEER</span></div>
+        <div><kbd>Q</kbd><kbd>E</kbd><span>BANK</span></div>
+        <div><kbd>SPACE</kbd><span>ABLATION LASER</span></div>
+        <div><kbd>X</kbd><span>ULTRASONIC PULSE</span></div>
+        <div><kbd>F</kbd><span>DEPLOY DEVICE</span></div>
+        <div><kbd>⇧</kbd><span>BOOST</span></div>
+      </footer>
+    </div>
+
+    <section class="start-screen" id="startScreen">
+      <div class="start-grid"></div>
+      <div class="start-card">
+        <div class="eyebrow"><i></i> NEUROVASCULAR INTERVENTION // 07:42</div>
+        <h1>ENTER THE<br/><em>BLOODSTREAM.</em></h1>
+        <p>Pilot the MV-7 microcatheter to a cerebral aneurysm. Clear pathological obstructions. Preserve every healthy cell you can.</p>
+        <div class="briefing">
+          <div><span>01</span><p><strong>FOLLOW THE FLOW</strong>Steer through the carotid artery</p></div>
+          <div><span>02</span><p><strong>IDENTIFY THREATS</strong>Clots glow amber on tactical scan</p></div>
+          <div><span>03</span><p><strong>DO NO HARM</strong>Collateral damage costs integrity</p></div>
+        </div>
+        <button id="startButton" type="button"><span>BEGIN PROCEDURE</span><b>→</b></button>
+        <small>WASD / ARROWS TO PILOT &nbsp;·&nbsp; STEER TO AIM &nbsp;·&nbsp; SPACE TO FIRE</small>
+      </div>
+      <div class="patient-readout"><span>PATIENT</span><strong>ANON // F · 52</strong><span>STATUS</span><strong class="stable">● STABLE</strong></div>
+    </section>
+
+    <section class="end-screen" id="endScreen">
+      <div class="end-card">
+        <span id="endKicker">PROCEDURE COMPLETE</span>
+        <h2 id="endTitle">ANEURYSM<br/>SECURED</h2>
+        <p id="endCopy">Flow restored. Healthy tissue preserved.</p>
+        <div class="results">
+          <div><span>BIOSCORE</span><strong id="endScore">000000</strong></div>
+          <div><span>INTEGRITY</span><strong id="endIntegrity">100%</strong></div>
+          <div><span>THREATS CLEARED</span><strong id="endThreats">0</strong></div>
+        </div>
+        <button id="restartButton" type="button">RUN NEW PROCEDURE <b>↻</b></button>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
